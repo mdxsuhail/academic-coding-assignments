@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Batch 9 — Electronics &amp; Digital Logic Toolkit</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" aria-label="Toolkit Menu">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2 14h4l2-6 4 12 4-12 2 6h8" />
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ECE Lab Toolkit</div>
+          <div class="brand-sub">Batch 9 · Digital &amp; Analog</div>
+        </div>
+      </div>
+
+      <div class="nav-group-label">Calculators</div>
+      <nav class="nav-list" role="tablist" aria-orientation="vertical">
+        <button class="nav-item active" data-panel="ohms-law" type="button">
+          <span class="nav-index">01</span>
+          <span>Ohm's Law</span>
+        </button>
+        <button class="nav-item" data-panel="resistors" type="button">
+          <span class="nav-index">02</span>
+          <span>Resistor Combinations</span>
+        </button>
+        <button class="nav-item" data-panel="time-period" type="button">
+          <span class="nav-index">03</span>
+          <span>Signal Time Period</span>
+        </button>
+        <button class="nav-item" data-panel="duty-cycle" type="button">
+          <span class="nav-index">04</span>
+          <span>Duty Cycle</span>
+        </button>
+        <button class="nav-item" data-panel="pwm" type="button">
+          <span class="nav-index">05</span>
+          <span>PWM Average Voltage</span>
+        </button>
+        <button class="nav-item" data-panel="logic-gates" type="button">
+          <span class="nav-index">06</span>
+          <span>Digital Logic Gates</span>
+        </button>
+      </nav>
+
+      <div class="nav-group-label">Reference &amp; Logs</div>
+      <nav class="nav-list">
+        <button class="nav-item" data-panel="components" type="button">
+          <span class="nav-index">07</span>
+          <span>Component Dictionary</span>
+        </button>
+        <button class="nav-item" data-panel="history" type="button">
+          <span class="nav-index">08</span>
+          <span>Calculation History</span>
+          <span class="nav-badge" id="history-count-badge">0</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="status-pill" id="backend-status">
+          <span class="status-dot"></span>
+          <span>Python API Ready</span>
+        </div>
+        <button class="btn-ghost" id="theme-toggle" type="button" aria-label="Toggle color theme">
+          <span id="theme-label">Light mode</span>
+        </button>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div>
+          <h1 id="page-title">Ohm's Law</h1>
+          <p id="page-subtitle">Solve V = I × R for current, voltage, or resistance with instant power output.</p>
+        </div>
+        <div class="topbar-actions">
+          <span class="formula-chip" id="formula-chip">V = I × R</span>
+        </div>
+      </header>
+
+      <div class="error-banner" id="error-banner" role="alert" hidden></div>
+
+      <!-- 01 Ohm's Law -->
+      <section class="panel active" id="panel-ohms-law">
+        <div class="grid-two">
+          <form class="card" id="form-ohms-law" novalidate>
+            <div class="card-header">
+              <h2>Inputs</h2>
+              <div class="segmented" role="group" aria-label="Solve for">
+                <button type="button" class="seg-btn active" data-ohms-mode="current">Current (I)</button>
+                <button type="button" class="seg-btn" data-ohms-mode="voltage">Voltage (V)</button>
+                <button type="button" class="seg-btn" data-ohms-mode="resistance">Resistance (R)</button>
+              </div>
+            </div>
+
+            <div class="field-grid">
+              <div class="field" id="field-ohms-voltage">
+                <label for="ohms-voltage">Voltage (V)</label>
+                <input id="ohms-voltage" type="number" step="any" min="0" value="12" placeholder="e.g. 12" />
+                <span class="field-hint">Volts (≥ 0)</span>
+              </div>
+
+              <div class="field" id="field-ohms-current" hidden>
+                <label for="ohms-current">Current (I)</label>
+                <input id="ohms-current" type="number" step="any" min="0" value="2" placeholder="e.g. 2" />
+                <span class="field-hint">Amperes</span>
+              </div>
+
+              <div class="field" id="field-ohms-resistance">
+                <label for="ohms-resistance">Resistance (R)</label>
+                <input id="ohms-resistance" type="number" step="any" min="0" value="6" placeholder="e.g. 6" />
+                <span class="field-hint">Ohms (&gt; 0)</span>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calculate &amp; Save</button>
+              <button type="button" class="btn-secondary" data-preset="ohms">Load Sample (12 V, 6 Ω)</button>
+            </div>
+          </form>
+
+          <div class="card result-card" id="result-ohms-law">
+            <div class="card-header"><h2>Result</h2></div>
+            <div class="result-placeholder">Enter values and click <strong>Calculate &amp; Save</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 Resistor Combinations -->
+      <section class="panel" id="panel-resistors">
+        <div class="grid-two">
+          <form class="card" id="form-resistors" novalidate>
+            <div class="card-header">
+              <h2>Network Setup</h2>
+              <div class="segmented" role="group" aria-label="Connection mode">
+                <button type="button" class="seg-btn active" data-resistor-mode="series">Series</button>
+                <button type="button" class="seg-btn" data-resistor-mode="parallel">Parallel</button>
+              </div>
+            </div>
+
+            <div id="resistor-inputs" class="resistor-list"></div>
+
+            <div class="form-actions">
+              <button type="button" class="btn-secondary" id="add-resistor-btn">+ Add Resistor</button>
+              <button type="submit" class="btn-primary">Calculate &amp; Save</button>
+            </div>
+          </form>
+
+          <div class="card result-card">
+            <div class="card-header"><h2>Equivalent Resistance</h2></div>
+            <div class="diagram-box" id="resistor-diagram"></div>
+            <div id="result-resistors">
+              <div class="result-placeholder">Choose series or parallel and click <strong>Calculate &amp; Save</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 03 Signal Time Period -->
+      <section class="panel" id="panel-time-period">
+        <div class="grid-two">
+          <form class="card" id="form-time-period" novalidate>
+            <div class="card-header"><h2>Signal Input</h2></div>
+            <div class="field">
+              <label for="tp-frequency">Signal Frequency (f)</label>
+              <input id="tp-frequency" type="number" step="any" min="0" value="50" placeholder="e.g. 50" />
+              <span class="field-hint">Hertz (Hz, must be &gt; 0)</span>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip" data-freq="50">50 Hz (Mains)</button>
+              <button type="button" class="chip" data-freq="1000">1 kHz</button>
+              <button type="button" class="chip" data-freq="50000">50 kHz</button>
+              <button type="button" class="chip" data-freq="1000000">1 MHz</button>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calculate &amp; Save</button>
+            </div>
+          </form>
+
+          <div class="card result-card" id="result-time-period">
+            <div class="card-header"><h2>Result</h2></div>
+            <div class="result-placeholder">Enter frequency in Hz and click <strong>Calculate &amp; Save</strong>.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 04 Duty Cycle -->
+      <section class="panel" id="panel-duty-cycle">
+        <div class="grid-two">
+          <form class="card" id="form-duty-cycle" novalidate>
+            <div class="card-header"><h2>Pulse Timing</h2></div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="dc-on-time">ON Time (T_on)</label>
+                <input id="dc-on-time" type="number" step="any" min="0" value="0.005" placeholder="e.g. 0.005" />
+                <span class="field-hint">Seconds (0 ≤ T_on ≤ T)</span>
+              </div>
+              <div class="field">
+                <label for="dc-total-period">Total Period (T)</label>
+                <input id="dc-total-period" type="number" step="any" min="0" value="0.01" placeholder="e.g. 0.01" />
+                <span class="field-hint">Seconds (&gt; 0)</span>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calculate &amp; Save</button>
+            </div>
+          </form>
+
+          <div class="card result-card">
+            <div class="card-header"><h2>Waveform &amp; Duty Cycle</h2></div>
+            <div class="waveform-box" id="dc-waveform"></div>
+            <div id="result-duty-cycle">
+              <div class="result-placeholder">Enter ON time and total period to compute duty cycle.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 05 PWM Average Voltage -->
+      <section class="panel" id="panel-pwm">
+        <div class="grid-two">
+          <form class="card" id="form-pwm" novalidate>
+            <div class="card-header"><h2>PWM Parameters</h2></div>
+            <div class="field-grid">
+              <div class="field">
+                <label for="pwm-voltage">Supply Voltage (V_s)</label>
+                <input id="pwm-voltage" type="number" step="any" min="0" value="5" placeholder="e.g. 5" />
+                <span class="field-hint">Volts (ideal 0 V to V_s)</span>
+              </div>
+              <div class="field">
+                <label for="pwm-duty">Duty Cycle (D %)</label>
+                <input id="pwm-duty" type="number" step="any" min="0" max="100" value="50" placeholder="0 - 100" />
+                <input id="pwm-duty-slider" type="range" min="0" max="100" step="1" value="50" aria-label="Duty cycle slider" />
+                <span class="field-hint">0% to 100%</span>
+              </div>
+            </div>
+            <div class="quick-chips">
+              <button type="button" class="chip" data-pwm="3.3,25">3.3 V @ 25%</button>
+              <button type="button" class="chip" data-pwm="5,50">5 V @ 50%</button>
+              <button type="button" class="chip" data-pwm="12,75">12 V @ 75%</button>
+            </div>
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Calculate &amp; Save</button>
+            </div>
+          </form>
+
+          <div class="card result-card">
+            <div class="card-header"><h2>PWM Output &amp; Average Level</h2></div>
+            <div class="waveform-box" id="pwm-waveform"></div>
+            <div id="result-pwm">
+              <div class="result-placeholder">Enter supply voltage and duty cycle to compute V_avg.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 06 Digital Logic Gates -->
+      <section class="panel" id="panel-logic-gates">
+        <div class="grid-two">
+          <form class="card" id="form-logic-gates" novalidate>
+            <div class="card-header"><h2>Gate Controls</h2></div>
+            <div class="gate-selector" id="gate-selector" role="group" aria-label="Select logic gate">
+              <button type="button" class="gate-btn active" data-gate="XOR">XOR</button>
+              <button type="button" class="gate-btn" data-gate="NOT">NOT</button>
+              <button type="button" class="gate-btn" data-gate="AND">AND</button>
+              <button type="button" class="gate-btn" data-gate="OR">OR</button>
+              <button type="button" class="gate-btn" data-gate="NAND">NAND</button>
+              <button type="button" class="gate-btn" data-gate="NOR">NOR</button>
+              <button type="button" class="gate-btn" data-gate="XNOR">XNOR</button>
+            </div>
+
+            <div class="binary-controls">
+              <div class="bit-card">
+                <span class="bit-label">Input A</span>
+                <div class="bit-toggle" data-bit="a">
+                  <button type="button" class="bit-btn" data-val="0">0 (LOW)</button>
+                  <button type="button" class="bit-btn active" data-val="1">1 (HIGH)</button>
+                </div>
+              </div>
+              <div class="bit-card" id="bit-card-b">
+                <span class="bit-label">Input B</span>
+                <div class="bit-toggle" data-bit="b">
+                  <button type="button" class="bit-btn active" data-val="0">0 (LOW)</button>
+                  <button type="button" class="bit-btn" data-val="1">1 (HIGH)</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="gate-diagram-box" id="gate-diagram"></div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn-primary">Evaluate &amp; Save</button>
+            </div>
+          </form>
+
+          <div class="card result-card">
+            <div class="card-header"><h2>Output &amp; Truth Table</h2></div>
+            <div id="result-logic-gates">
+              <div class="result-placeholder">Select a gate and binary inputs, then click <strong>Evaluate &amp; Save</strong>.</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 07 Component Dictionary -->
+      <section class="panel" id="panel-components">
+        <div class="card">
+          <div class="card-header">
+            <h2>Component Reference Dictionary</h2>
+            <input
+              id="component-search"
+              class="search-input"
+              type="search"
+              placeholder="Search resistor, diode, PWM, passive..."
+              aria-label="Search components"
+            />
+          </div>
+          <div class="component-grid" id="component-grid"></div>
+        </div>
+      </section>
+
+      <!-- 08 Calculation History -->
+      <section class="panel" id="panel-history">
+        <div class="card">
+          <div class="card-header">
+            <h2>Saved Calculation History</h2>
+            <div class="inline-actions">
+              <a class="btn-secondary" href="/api/history/export" download="calculation_history.txt">Export .txt</a>
+              <button class="btn-danger" id="clear-history-btn" type="button">Clear History</button>
+            </div>
+          </div>
+          <div class="history-table-wrap" id="history-container"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

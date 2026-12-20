@@ -1,0 +1,247 @@
+[
+  {
+    "id": 1797745695112,
+    "timestamp": "2026-12-20 11:18:15",
+    "tool": "PWM Average Voltage",
+    "summary": "V_avg = 2.5 V (V_s = 5 V, D = 50%)",
+    "inputs": {
+      "supply_voltage": 5.0,
+      "duty_cycle_pct": 50.0
+    },
+    "outputs": {
+      "supply_voltage_v": 5.0,
+      "duty_cycle_pct": 50.0,
+      "average_voltage_v": 2.5,
+      "v_high_v": 5.0,
+      "v_low_v": 0.0,
+      "primary_label": "Average PWM Voltage (V_avg)",
+      "primary_value": "2.5 V",
+      "formula": "V_avg = V_s \u00d7 (D / 100)",
+      "substitution": "V_avg = 5 \u00d7 (50 / 100) = 2.5 V",
+      "summary": "V_avg = 2.5 V (V_s = 5 V, D = 50%)"
+    }
+  },
+  {
+    "id": 1797745671387,
+    "timestamp": "2026-12-20 11:17:51",
+    "tool": "Duty Cycle",
+    "summary": "Duty Cycle = 50% (T_on = 0.005 s, T = 0.01 s)",
+    "inputs": {
+      "on_time": 0.005,
+      "total_period": 0.01
+    },
+    "outputs": {
+      "on_time_s": 0.005,
+      "off_time_s": 0.005,
+      "total_period_s": 0.01,
+      "frequency_hz": 100.0,
+      "duty_cycle_pct": 50.0,
+      "primary_label": "Duty Cycle (D)",
+      "primary_value": "50%",
+      "formula": "D (%) = (T_on / T) \u00d7 100",
+      "substitution": "D = (0.005 / 0.01) \u00d7 100 = 50%",
+      "summary": "Duty Cycle = 50% (T_on = 0.005 s, T = 0.01 s)"
+    }
+  },
+  {
+    "id": 1797745644979,
+    "timestamp": "2026-12-20 11:17:24",
+    "tool": "Signal Time Period",
+    "summary": "T = 0.02 s (20 ms) for f = 50 Hz",
+    "inputs": {
+      "frequency_hz": 50.0
+    },
+    "outputs": {
+      "frequency_hz": 50.0,
+      "period_s": 0.02,
+      "period_ms": 20.0,
+      "period_us": 20000.0,
+      "period_ns": 20000000.0,
+      "primary_label": "Time Period (T)",
+      "primary_value": "0.02 s",
+      "formula": "T = 1 / f",
+      "substitution": "T = 1 / 50 = 0.02 s",
+      "summary": "T = 0.02 s (20 ms) for f = 50 Hz"
+    }
+  },
+  {
+    "id": 1797745616848,
+    "timestamp": "2026-12-20 11:16:56",
+    "tool": "Resistor Combination",
+    "summary": "Series R_eq = 320 \u03a9 (100 \u03a9, 220 \u03a9)",
+    "inputs": {
+      "mode": "series",
+      "resistors": [
+        100.0,
+        220.0
+      ]
+    },
+    "outputs": {
+      "mode": "series",
+      "resistors_ohm": [
+        100.0,
+        220.0
+      ],
+      "equivalent_ohm": 320.0,
+      "equivalent_kohm": 0.32,
+      "primary_label": "Series Equivalent Resistance",
+      "primary_value": "320 \u03a9",
+      "secondary_value": "0.32 k\u03a9",
+      "formula": "R_eq = R1 + R2 + ... + Rn",
+      "substitution": "R_eq = 100 + 220 = 320 \u03a9",
+      "summary": "Series R_eq = 320 \u03a9 (100 \u03a9, 220 \u03a9)"
+    }
+  },
+  {
+    "id": 1797745578221,
+    "timestamp": "2026-12-20 11:16:18",
+    "tool": "Ohm's Law",
+    "summary": "V = 12 V (I = 2 A, R = 6 \u03a9, P = 24 W)",
+    "inputs": {
+      "mode": "voltage",
+      "voltage": "12",
+      "current": "2",
+      "resistance": "6"
+    },
+    "outputs": {
+      "mode": "voltage",
+      "voltage_v": 12.0,
+      "current_a": 2.0,
+      "resistance_ohm": 6.0,
+      "power_w": 24.0,
+      "primary_label": "Voltage (V)",
+      "primary_value": "12 V",
+      "formula": "V = I \u00d7 R",
+      "substitution": "V = 2 \u00d7 6 = 12 V",
+      "summary": "V = 12 V (I = 2 A, R = 6 \u03a9, P = 24 W)"
+    }
+  },
+  {
+    "id": 1797745573482,
+    "timestamp": "2026-12-20 11:16:13",
+    "tool": "Ohm's Law",
+    "summary": "R = 6 \u03a9 (V = 12 V, I = 2 A, P = 24 W)",
+    "inputs": {
+      "mode": "resistance",
+      "voltage": "12",
+      "current": "2",
+      "resistance": "6"
+    },
+    "outputs": {
+      "mode": "resistance",
+      "voltage_v": 12.0,
+      "current_a": 2.0,
+      "resistance_ohm": 6.0,
+      "power_w": 24.0,
+      "primary_label": "Resistance (R)",
+      "primary_value": "6 \u03a9",
+      "formula": "R = V / I",
+      "substitution": "R = 12 / 2 = 6 \u03a9",
+      "summary": "R = 6 \u03a9 (V = 12 V, I = 2 A, P = 24 W)"
+    }
+  },
+  {
+    "id": 1797745532442,
+    "timestamp": "2026-12-20 11:15:32",
+    "tool": "Ohm's Law",
+    "summary": "I = 2 A (V = 12 V, R = 6 \u03a9, P = 24 W)",
+    "inputs": {
+      "mode": "current",
+      "voltage": "12",
+      "current": "2",
+      "resistance": "6"
+    },
+    "outputs": {
+      "mode": "current",
+      "voltage_v": 12.0,
+      "current_a": 2.0,
+      "resistance_ohm": 6.0,
+      "power_w": 24.0,
+      "primary_label": "Current (I)",
+      "primary_value": "2 A",
+      "formula": "I = V / R",
+      "substitution": "I = 12 / 6 = 2 A",
+      "summary": "I = 2 A (V = 12 V, R = 6 \u03a9, P = 24 W)"
+    }
+  },
+  {
+    "id": 1797745472510,
+    "timestamp": "2026-12-20 11:14:32",
+    "tool": "Logic Gate",
+    "summary": "XOR(0, 1) = 1",
+    "inputs": {
+      "gate": "XOR",
+      "a": 0,
+      "b": 1
+    },
+    "outputs": {
+      "output": 1
+    }
+  },
+  {
+    "id": 1797745464889,
+    "timestamp": "2026-12-20 11:14:24",
+    "tool": "PWM Average Voltage",
+    "summary": "V_avg = 2.5 V (V_s = 5 V, D = 50%)",
+    "inputs": {
+      "supply_voltage": 5.0,
+      "duty_cycle_pct": 50.0
+    },
+    "outputs": {
+      "supply_voltage_v": 5.0,
+      "duty_cycle_pct": 50.0,
+      "average_voltage_v": 2.5,
+      "v_high_v": 5.0,
+      "v_low_v": 0.0,
+      "primary_label": "Average PWM Voltage (V_avg)",
+      "primary_value": "2.5 V",
+      "formula": "V_avg = V_s \u00d7 (D / 100)",
+      "substitution": "V_avg = 5 \u00d7 (50 / 100) = 2.5 V",
+      "summary": "V_avg = 2.5 V (V_s = 5 V, D = 50%)"
+    }
+  },
+  {
+    "id": 1797745463123,
+    "timestamp": "2026-12-20 11:14:23",
+    "tool": "PWM Average Voltage",
+    "summary": "V_avg = 9 V (V_s = 12 V, D = 75%)",
+    "inputs": {
+      "supply_voltage": 12.0,
+      "duty_cycle_pct": 75.0
+    },
+    "outputs": {
+      "supply_voltage_v": 12.0,
+      "duty_cycle_pct": 75.0,
+      "average_voltage_v": 9.0,
+      "v_high_v": 12.0,
+      "v_low_v": 0.0,
+      "primary_label": "Average PWM Voltage (V_avg)",
+      "primary_value": "9 V",
+      "formula": "V_avg = V_s \u00d7 (D / 100)",
+      "substitution": "V_avg = 12 \u00d7 (75 / 100) = 9 V",
+      "summary": "V_avg = 9 V (V_s = 12 V, D = 75%)"
+    }
+  },
+  {
+    "id": 1797745459832,
+    "timestamp": "2026-12-20 11:14:19",
+    "tool": "PWM Average Voltage",
+    "summary": "V_avg = 0.825 V (V_s = 3.3 V, D = 25%)",
+    "inputs": {
+      "supply_voltage": 3.3,
+      "duty_cycle_pct": 25.0
+    },
+    "outputs": {
+      "supply_voltage_v": 3.3,
+      "duty_cycle_pct": 25.0,
+      "average_voltage_v": 0.825,
+      "v_high_v": 3.3,
+      "v_low_v": 0.0,
+      "primary_label": "Average PWM Voltage (V_avg)",
+      "primary_value": "0.825 V",
+      "formula": "V_avg = V_s \u00d7 (D / 100)",
+      "substitution": "V_avg = 3.3 \u00d7 (25 / 100) = 0.825 V",
+      "summary": "V_avg = 0.825 V (V_s = 3.3 V, D = 25%)"
+    }
+  }
+]

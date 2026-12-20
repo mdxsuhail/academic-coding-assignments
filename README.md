@@ -11,7 +11,19 @@ A structured archive of my solutions to college computer science assignments, la
 ## 📂 Repository Structure
 
 ```text
-Batch_9_Python_Assignment/
+academic-coding-assignments/
+├── electronics_toolkit/
+│   ├── app.py
+│   ├── backend.py
+│   ├── test_backend.py
+│   ├── static/
+│   │   ├── index.html
+│   │   ├── styles.css
+│   │   └── app.js
+│   ├── history/
+│   │   ├── calculation_history.json
+│   │   └── calculation_history.txt
+│   └── README.md
 ├── Q01_component_menu.py
 ├── Q02_resistor_value.py
 ├── Q03_signal_time_period.py
@@ -51,8 +63,14 @@ Batch_9_Python_Assignment/
    ```
 2. Navigate to the folder and run any program with Python:
    ```bash
-   cd Batch_9_Python_Assignment
+   cd academic-coding-assignments
    python Q01_component_menu.py
    ```
+   - To launch the **Electronics Toolkit Web UI + Python Backend**, see [electronics_toolkit/README.md](electronics_toolkit/README.md):
+     ```bash
+     cd electronics_toolkit
+     python app.py
+     ```
+     Then open `http://127.0.0.1:8000` (or run `python backend.py` for the terminal menu).
    - For **Program 9** (`Q09_voltage_file_check.py`), keep `measurements.txt` in the same folder; it generates `voltage_report.txt`.
    - For **Program 10** (`Q10_menu_electronics_toolkit.py`), calculations are saved to `calculation_history.txt` when you choose **Save** (`7`) or **Exit** (`0`).

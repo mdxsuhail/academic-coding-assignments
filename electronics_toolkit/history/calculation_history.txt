@@ -1,0 +1,13 @@
+BATCH 9 - ELECTRONICS TOOLKIT CALCULATION HISTORY
+====================================================
+1. [2026-12-20 11:18:15] PWM Average Voltage: V_avg = 2.5 V (V_s = 5 V, D = 50%)
+2. [2026-12-20 11:17:51] Duty Cycle: Duty Cycle = 50% (T_on = 0.005 s, T = 0.01 s)
+3. [2026-12-20 11:17:24] Signal Time Period: T = 0.02 s (20 ms) for f = 50 Hz
+4. [2026-12-20 11:16:56] Resistor Combination: Series R_eq = 320 Ω (100 Ω, 220 Ω)
+5. [2026-12-20 11:16:18] Ohm's Law: V = 12 V (I = 2 A, R = 6 Ω, P = 24 W)
+6. [2026-12-20 11:16:13] Ohm's Law: R = 6 Ω (V = 12 V, I = 2 A, P = 24 W)
+7. [2026-12-20 11:15:32] Ohm's Law: I = 2 A (V = 12 V, R = 6 Ω, P = 24 W)
+8. [2026-12-20 11:14:32] Logic Gate: XOR(0, 1) = 1
+9. [2026-12-20 11:14:24] PWM Average Voltage: V_avg = 2.5 V (V_s = 5 V, D = 50%)
+10. [2026-12-20 11:14:23] PWM Average Voltage: V_avg = 9 V (V_s = 12 V, D = 75%)
+11. [2026-12-20 11:14:19] PWM Average Voltage: V_avg = 0.825 V (V_s = 3.3 V, D = 25%)
